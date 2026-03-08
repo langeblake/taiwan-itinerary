@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taiwan · Our Trip · April 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cormorant+SC:wght@300;400&family=Karla:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1208;
+    --paper: #f7f0e6;
+    --warm: #e8d9c0;
+    --red: #c0392b;
+    --gold: #b8860b;
+    --muted: #7a6a55;
+    --accent: #8b1a1a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Karla', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4rem 2rem;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 50% 60%, rgba(139,26,26,0.06) 0%, transparent 70%),
+      radial-gradient(ellipse 80% 80% at 20% 20%, rgba(184,134,11,0.04) 0%, transparent 60%);
+  }
+
+  .lanterns {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-around;
+    padding: 0 4rem;
+    pointer-events: none;
+  }
+
+  .lantern {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: sway var(--dur, 6s) ease-in-out infinite;
+    transform-origin: top center;
+  }
+
+  .lantern:nth-child(2) { --dur: 7s; animation-delay: -2s; }
+  .lantern:nth-child(3) { --dur: 5.5s; animation-delay: -4s; }
+  .lantern:nth-child(4) { --dur: 8s; animation-delay: -1s; }
+  .lantern:nth-child(5) { --dur: 6.5s; animation-delay: -3s; }
+
+  @keyframes sway {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+  }
+
+  .lantern-string {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, var(--muted), transparent);
+    opacity: 0.5;
+  }
+
+  .lantern-body {
+    width: 28px;
+    height: 42px;
+    background: var(--red);
+    border-radius: 50% 50% 40% 40% / 40% 40% 60% 60%;
+    position: relative;
+    box-shadow: 0 0 20px rgba(192,57,43,0.4), inset 0 0 10px rgba(255,200,0,0.3);
+    border: 1px solid rgba(139,26,26,0.5);
+  }
+
+  .lantern-body::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 3px;
+    height: 8px;
+    background: var(--gold);
+  }
+
+  .lantern-glow {
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,150,0,0.15), transparent);
+    animation: glow-pulse 3s ease-in-out infinite;
+  }
+
+  @keyframes glow-pulse {
+    0%, 100% { opacity: 0.6; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.15); }
+  }
+
+  .hero-eyebrow {
+    font-family: 'Cormorant SC', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--muted);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 0.3s;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(4rem, 12vw, 9rem);
+    font-weight: 300;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 0.6s;
+  }
+
+  .hero-title em { font-style: italic; color: var(--accent); }
+
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--muted);
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 0.9s;
+  }
+
+  .hero-dates {
+    margin-top: 3rem;
+    font-family: 'Cormorant SC', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    color: var(--muted);
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 1.2s;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 2s;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scroll-pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes scroll-pulse {
+    0%, 100% { transform: scaleY(1); opacity: 0.5; }
+    50% { transform: scaleY(1.3); opacity: 1; }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1rem 0;
+  }
+
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    opacity: 0.4;
+  }
+
+  .divider-symbol { color: var(--gold); font-size: 0.8rem; opacity: 0.6; }
+
+  .section-label {
+    font-family: 'Cormorant SC', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .part-header {
+    text-align: center;
+    padding: 5rem 2rem 3rem;
+    position: relative;
+  }
+
+  .part-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 8rem;
+    font-weight: 300;
+    color: var(--warm);
+    position: absolute;
+    top: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    line-height: 1;
+    z-index: 0;
+    user-select: none;
+  }
+
+  .part-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 300;
+    position: relative;
+    z-index: 1;
+  }
+
+  .part-title em { font-style: italic; color: var(--accent); }
+
+  .part-desc {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    font-style: italic;
+    color: var(--muted);
+    max-width: 500px;
+    margin: 1rem auto 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .content {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .day-card {
+    margin: 3rem 0;
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 0 2rem;
+    position: relative;
+  }
+
+  .day-marker {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 0.25rem;
+  }
+
+  .day-circle {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 1px solid var(--gold);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: var(--paper);
+    position: relative;
+    z-index: 1;
+  }
+
+  .day-circle.birthday {
+    border-color: var(--accent);
+    background: linear-gradient(135deg, var(--paper), rgba(139,26,26,0.05));
+    box-shadow: 0 0 0 4px rgba(139,26,26,0.08);
+  }
+
+  .day-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--ink);
+  }
+
+  .day-label {
+    font-family: 'Cormorant SC', serif;
+    font-size: 0.45rem;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-top: 1px;
+  }
+
+  .day-connector {
+    flex: 1;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--gold) 0%, transparent 100%);
+    opacity: 0.25;
+    margin-top: 0.5rem;
+  }
+
+  .day-header {
+    margin-bottom: 1.2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(184,134,11,0.15);
+  }
+
+  .day-date {
+    font-family: 'Cormorant SC', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    color: var(--muted);
+    margin-bottom: 0.3rem;
+  }
+
+  .day-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 300;
+    line-height: 1.1;
+  }
+
+  .day-title em { font-style: italic; color: var(--accent); }
+
+  .day-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-top: 0.3rem;
+  }
+
+  .time-block {
+    margin-bottom: 1.2rem;
+    display: grid;
+    grid-template-columns: 70px 1fr;
+    gap: 0 1rem;
+  }
+
+  .time-label {
+    font-family: 'Cormorant SC', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    padding-top: 0.15rem;
+    text-align: right;
+  }
+
+  .time-content h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.2rem;
+  }
+
+  .time-content p {
+    font-size: 0.875rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .time-content .tag {
+    display: inline-block;
+    font-family: 'Cormorant SC', serif;
+    font-size: 0.5rem;
+    letter-spacing: 0.2em;
+    padding: 0.15rem 0.5rem;
+    border: 1px solid currentColor;
+    border-radius: 20px;
+    margin-right: 0.4rem;
+    margin-bottom: 0.4rem;
+    vertical-align: middle;
+  }
+
+  .tag.food { color: var(--gold); }
+  .tag.nature { color: #4a7c59; }
+  .tag.culture { color: #5b6fa0; }
+  .tag.romantic { color: var(--accent); }
+  .tag.transport { color: var(--muted); }
+  .tag.birthday { color: var(--accent); background: rgba(139,26,26,0.06); }
+
+  .birthday-highlight {
+    background: linear-gradient(135deg, rgba(139,26,26,0.04), rgba(184,134,11,0.03));
+    border: 1px solid rgba(139,26,26,0.2);
+    border-radius: 4px;
+    padding: 1.2rem 1.5rem;
+    margin: 1rem 0;
+    position: relative;
+  }
+
+  .birthday-highlight::before {
+    content: '✦';
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--paper);
+    padding: 0 8px;
+    color: var(--gold);
+    font-size: 0.9rem;
+  }
+
+  .birthday-highlight h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+
+  .birthday-highlight p {
+    font-size: 0.875rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .tip {
+    background: rgba(184,134,11,0.06);
+    border-left: 2px solid var(--gold);
+    padding: 0.8rem 1rem;
+    margin: 1rem 0;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .tip strong {
+    font-family: 'Cormorant SC', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+
+  footer {
+    text-align: center;
+    padding: 5rem 2rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--muted);
+    font-size: 1.05rem;
+  }
+
+  footer .char {
+    font-size: 1.5rem;
+    display: block;
+    margin-bottom: 0.8rem;
+    color: var(--gold);
+    opacity: 0.5;
+  }
+
+  @media (max-width: 600px) {
+    .day-card { grid-template-columns: 60px 1fr; gap: 0 1rem; }
+    .day-num { font-size: 1rem; }
+    .lanterns { padding: 0 1rem; }
+    .lantern-body { width: 20px; height: 30px; }
+    .lantern-string { height: 40px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="lanterns">
+    <div class="lantern"><div class="lantern-string"></div><div class="lantern-body"><div class="lantern-glow"></div></div></div>
+    <div class="lantern"><div class="lantern-string"></div><div class="lantern-body"><div class="lantern-glow"></div></div></div>
+    <div class="lantern"><div class="lantern-string"></div><div class="lantern-body"><div class="lantern-glow"></div></div></div>
+    <div class="lantern"><div class="lantern-string"></div><div class="lantern-body"><div class="lantern-glow"></div></div></div>
+    <div class="lantern"><div class="lantern-string"></div><div class="lantern-body"><div class="lantern-glow"></div></div></div>
+  </div>
+
+  <p class="hero-eyebrow">Our trip to</p>
+  <h1 class="hero-title">台灣<br><em>Taiwan</em></h1>
+  <p class="hero-subtitle">Four days to eat, wander, and get lost together</p>
+  <p class="hero-dates">April 22 – 25, 2026</p>
+
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<div class="part-header">
+  <div class="part-number">四</div>
+  <p class="section-label">Our Days Together</p>
+  <h2 class="part-title">The <em>Itinerary</em></h2>
+  <p class="part-desc">She arrives on her birthday. Four days: the city, the mountains, the coast, and each other.</p>
+</div>
+
+<div class="divider" style="padding: 0 2rem; max-width: 860px; margin: 0 auto;">
+  <div class="divider-line"></div>
+  <div class="divider-symbol">✦</div>
+  <div class="divider-line"></div>
+</div>
+
+<div class="content">
+
+  <!-- DAY 1 -->
+  <div class="day-card">
+    <div class="day-marker">
+      <div class="day-circle birthday">
+        <div class="day-num">22</div>
+        <div class="day-label">April</div>
+      </div>
+      <div class="day-connector"></div>
+    </div>
+    <div class="day-body">
+      <div class="day-header">
+        <div class="day-date">Wednesday · Her Birthday · Arrival Day</div>
+        <h3 class="day-title">The City <em>Receives Us</em></h3>
+        <p class="day-tagline">A gentle first day — her birthday, her first taste of Taipei, and a beautiful evening out together.</p>
+      </div>
+
+      <div class="time-block">
+        <div class="time-label">Early AM</div>
+        <div class="time-content">
+          <h4>She Lands — Taoyuan Airport (TPE)</h4>
+          <p>The Airport MRT connects directly to Taipei Main Station in about 35 minutes. Once we're checked into the hotel, there's time to breathe, freshen up, and let the island start working its magic.</p>
+          <span class="tag transport">MRT · 35 min</span>
+        </div>
+      </div>
+
+      <div class="time-block">
+        <div class="time-label">Morning</div>
+        <div class="time-content">
+          <h4>Slow Breakfast in Da'an</h4>
+          <p>Yongkang Street is one of Taipei's most charming neighbourhoods, and a perfect first walk together. Taiwanese breakfast culture is a delight: dan bing (egg crepes), warm soy milk, and scallion pancakes from a street stall. We can sit down at a local café if we want more ease — either way, a proper introduction to how this city eats.</p>
+          <span class="tag food">Taiwanese Breakfast</span>
+          <span class="tag romantic">First Morning</span>
+        </div>
+      </div>
+
+      <div class="time-block">
+        <div class="time-label">Midday</div>
+        <div class="time-content">
+          <h4>Yongkang Street & Daan Forest Park</h4>
+          <p>We wander. Boutiques, bookshops, and the best mango shaved ice in Taiwan (Ice Monster, in season). Then into Daan Forest Park — Taipei's equivalent of Central Park — for a slow afternoon under the trees. April in Taipei is warm and lush, just right for wandering without any agenda.</p>
+          <span class="tag culture">Neighbourhood Walk</span>
+          <span class="tag nature">Park</span>
+        </div>
+      </div>
+
+      <div class="time-block">
+        <div class="time-label">Late Afternoon</div>
+        <div class="time-content">
+          <h4>Elephant Mountain at Golden Hour</h4>
+          <p>About 20–30 minutes of stone steps through dense subtropical forest leads to one of the most iconic views in Asia: Taipei 101 and the whole city skyline spread below us, turning gold as the sun drops. Head up around 5 PM. It's not a hard climb — just steady — and the reward is extraordinary. A beautiful way to share her birthday city.</p>
+          <span class="tag nature">~1 hr hike</span>
+          <span class="tag romantic">Sunset Views</span>
+        </div>
+      </div>
+
+      <div class="birthday-highlight">
+        <h4>Her Birthday Dinner</h4>
+        <p>After the mountain, we clean up and go somewhere worthy of the evening. <strong>Komboi</strong> is a French-Taiwanese tasting menu in Da'an — intimate, exceptional, the kind of dinner you talk about for years. <strong>The Top</strong> is a panoramic rooftop restaurant in Shilin with open-air city views and a more relaxed atmosphere. Either way, we book well ahead and let ourselves be taken care of.</p>
+      </div>
+
+      <div class="time-block">
+        <div class="time-label">Late Night</div>
+        <div class="time-content">
+          <h4>Night Market (Optional)</h4>
+          <p>If there's still energy, Raohe or Tonghua night markets are close by — neon, noise, incredible food, and the full sensory immersion of a Taipei night. A great birthday ending.</p>
+          <span class="tag food">Night Market</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 2 -->
+  <div class="day-card">
+    <div class="day-marker">
+      <div class="day-circle">
+        <div class="day-num">23</div>
+        <div class="day-label">April</div>
+      </div>
+      <div class="day-connector"></div>
+    </div>
+    <div class="day-body">
+      <div class="day-header">
+        <div class="day-date">Thursday · Day Trip Northeast</div>
+        <h3 class="day-title">Lanterns & <em>Gold Mountains</em></h3>
+        <p class="day-tagline">Misty hillside villages, the old rail tracks, wishes sent skyward — the northeast coast at its most romantic.</p>
+      </div>
+
+      <div class="time-block">
+        <div class="time-label">Morning</div>
+        <div class="time-content">
+          <h4>Shifen — Sky Lanterns on the Railway</h4>
+          <p>About an hour from Taipei by train and the Pingxi local line (Ruifang Station → Pingxi Line). In the tiny village of Shifen, we write our wishes on a sky lantern and release it over the old railway tracks — watching it lift and drift off above the valley is one of those quietly unforgettable things. Then we walk to Shifen Waterfall, Taiwan's widest cascade, tucked into the forest just minutes away.</p>
+          <span class="tag romantic">Sky Lanterns · Couples</span>
+          <span class="tag nature">Waterfall</span>
+          <span class="tag transport">Train + Pingxi Line · ~1 hr</span>
+        </div>
+      </div>
+
+      <div class="time-block">
+        <div class="time-label">Afternoon</div>
+        <div class="time-content">
+          <h4>Jiufen Old Street — The Lantern Village</h4>
+          <p>A 20-minute bus from Ruifang takes us to Jiufen — the hillside gold-mining village that inspired parts of Spirited Away's aesthetic. Stone alleys wind upwards between tea houses, the air smells of taro and rain, and red lanterns hang overhead against views of the Pacific below. We aim for a window seat at A-Mei Tea House or one of the classic teahouses and order a pot and taro balls as the mist comes in. Arrive by 3–4 PM and stay into the evening.</p>
+          <span class="tag culture">Historic Village</span>
+          <span class="tag food">Taro Balls · Teahouse</span>
+          <span class="tag romantic">Lanterns at Dusk</span>
+        </div>
+      </div>
+
+      <div class="time-block">
+        <div class="time-label">Evening</div>
+        <div class="time-content">
+          <h4>Back to Taipei · Dinner in Zhongshan</h4>
+          <p>Bus back to Ruifang, train to Taipei. Zhongshan has an excellent strip of creative restaurants — Taiwanese hot pot for two, or the laid-back restaurant street along Chifeng. We'll be tired in the best possible way.</p>
+          <span class="tag transport">~1 hr back</span>
+          <span class="tag food">Dinner in Taipei</span>
+        </div>
+      </div>
+
+      <div class="tip">
+        <strong>Timing Note</strong>
+        Start early — train by 8 or 9 AM to beat the Shifen crowds. Jiufen is best from 3–6 PM as the lanterns begin to glow. The two fit together naturally in one day.
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 3 -->
+  <div class="day-card">
+    <div class="day-marker">
+      <div class="day-circle">
+        <div class="day-num">24</div>
+        <div class="day-label">April</div>
+      </div>
+      <div class="day-connector"></div>
+    </div>
+    <div class="day-body">
+      <div class="day-header">
+        <div class="day-date">Friday · The Coast</div>
+        <h3 class="day-title">Ocean & <em>Wild North</em></h3>
+        <p class="day-tagline">Strange rock formations, fresh seafood, and a sunset over the Taiwan Strait from Lover's Bridge.</p>
+      </div>
+
+      <div class="time-block">
+        <div class="time-label">Morning</div>
+        <div class="time-content">
+          <h4>Yehliu Geopark</h4>
+          <p>About an hour north of Taipei by bus (National Highway Bus from Taipei Bus Station). Yehliu is a dramatic headland of wind-carved mushroom rocks jutting into the Pacific — the Queen's Head formation is one of Taiwan's most iconic sights. It looks like the surface of another planet. We arrive early before the crowds and walk the headland with the sea on both sides.</p>
+          <span class="tag nature">Coastal Geology</span>
+          <span class="tag transport">Bus · ~1 hr</span>
+        </div>
+      </div>
+
+      <div class="time-block">
+        <div class="time-label">Midday</div>
+        <div class="time-content">
+          <h4>Seafood Lunch in Jinshan</h4>
+          <p>The nearby fishing village of Jinshan has excellent seafood restaurants on its old street. Grilled squid, oysters, seafood noodle bowls with a sea breeze — simple and perfect after a coastal morning.</p>
+          <span class="tag food">Fresh Seafood</span>
+        </div>
+      </div>
+
+      <div class="time-block">
+        <div class="time-label">Afternoon</div>
+        <div class="time-content">
+          <h4>Tamsui Fisherman's Wharf & Lover's Bridge</h4>
+          <p>We make our way to Tamsui — by coastal bus or MRT (Red Line, ~40 min from central Taipei). The Fisherman's Wharf has a beautiful waterfront promenade and the famous Lover's Bridge: a white cable-stayed pedestrian bridge that lights up at dusk in changing colours. We time our arrival so we're on the bridge as the sun sets over the Taiwan Strait — on a clear April evening, it's one of the most beautiful sights in northern Taiwan.</p>
+          <span class="tag romantic">Lover's Bridge · Sunset</span>
+          <span class="tag nature">Taiwan Strait Views</span>
+        </div>
+      </div>
+
+      <div class="time-block">
+        <div class="time-label">Evening</div>
+        <div class="time-content">
+          <h4>Tamsui Old Street & Return</h4>
+          <p>Before heading back, we walk Tamsui's Old Street for local snacks: agei (deep-fried tofu stuffed with glass noodles), iron eggs, fishball soup — all Tamsui specialties. The MRT Red Line runs direct to central Taipei in about 40 minutes.</p>
+          <span class="tag food">Street Food</span>
+          <span class="tag transport">MRT · 40 min</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 4 -->
+  <div class="day-card">
+    <div class="day-marker">
+      <div class="day-circle">
+        <div class="day-num">25</div>
+        <div class="day-label">April</div>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="day-header">
+        <div class="day-date">Saturday · Last Day Together</div>
+        <h3 class="day-title">Taipei <em>Unhurried</em></h3>
+        <p class="day-tagline">No rush, no trains to catch. Just the city, the best dumplings in the world, and the hours counting down slowly.</p>
+      </div>
+
+      <div class="time-block">
+        <div class="time-label">Morning</div>
+        <div class="time-content">
+          <h4>Beitou Hot Springs</h4>
+          <p>A proper send-off for our last morning: Beitou is an entire hot-spring district just 30 minutes from central Taipei by MRT. We book a private outdoor hot spring room at one of the ryokan-style hotels — Spring City Resort or Beitou Park Hot Spring Hotel both have private baths with gardens. The water is sulfuric and mineral-rich, the air smells of the earth, and the subtropical forest surrounds everything. Slow, warm, beautiful.</p>
+          <span class="tag romantic">Private Onsen</span>
+          <span class="tag nature">Hot Springs</span>
+          <span class="tag transport">MRT · 30 min</span>
+        </div>
+      </div>
+
+      <div class="time-block">
+        <div class="time-label">Midday</div>
+        <div class="time-content">
+          <h4>Din Tai Fung at Taipei 101</h4>
+          <p>We return to central Taipei for the most iconic meal in the city. Din Tai Fung's flagship is directly below Taipei 101 — we order xiaolongbao (soup dumplings), spicy prawn wontons, shrimp har gao, and pork fried rice. Worth every queue minute. The quality is extraordinary.</p>
+          <span class="tag food">Din Tai Fung · Xiaolongbao</span>
+        </div>
+      </div>
+
+      <div class="time-block">
+        <div class="time-label">Afternoon</div>
+        <div class="time-content">
+          <h4>Taipei 101 Observatory</h4>
+          <p>After lunch, we ride the world's fastest elevator to the 89th-floor observation deck. Taipei spreads out in every direction — the mountains we hiked, the coast we drove, and the city that held us for four days. A last look at all of it together.</p>
+          <span class="tag culture">Observatory · 89F</span>
+          <span class="tag romantic">Panoramic View</span>
+        </div>
+      </div>
+
+      <div class="time-block">
+        <div class="time-label">Late Afternoon</div>
+        <div class="time-content">
+          <h4>Zhongshan Creative District</h4>
+          <p>The area around Zhongshan MRT is full of design boutiques, independent shops, florists, and cafés in old Japanese-era buildings. A last easy wander — maybe a final coffee, a small thing to bring home — before we have to think about airports.</p>
+          <span class="tag culture">Design District</span>
+          <span class="tag food">Final Coffee</span>
+        </div>
+      </div>
+
+      <div class="time-block">
+        <div class="time-label">Evening</div>
+        <div class="time-content">
+          <h4>Airport — Taoyuan (TPE)</h4>
+          <p>The Airport MRT from Taipei Main Station takes about 35 minutes. Allow 2.5–3 hours before the flight. She flies Sunday the 26th — with an evening departure, we have our full last Saturday together.</p>
+          <span class="tag transport">Airport MRT · 35 min</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /content -->
+
+<footer>
+  <span class="char">台灣</span>
+  <em>Four days, one island, and all of it ours.</em>
+</footer>
+
+</body>
+</html>
